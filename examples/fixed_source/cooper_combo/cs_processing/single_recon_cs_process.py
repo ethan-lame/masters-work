@@ -10,10 +10,10 @@ try:
 except ImportError:
     print("CVXPY has not been installed. Please install it with 'pip install cvxpy'")
 
-Nx = 40
-Ny = 40
+Nx = 1000
+Ny = 1000
 lambda_ = 1e-4
-with h5py.File("output.h5", "r") as f:
+with h5py.File("output_1E5.h5", "r") as f:
     S, N_dims, bin_size_pixels = construct_cs_sampling_matrix_S(f, Nx, Ny)
     N_cs_bins = f["tallies"]["cs_tally_0"]["N_cs_bins"][()]
     cs_results = f["tallies"]["cs_tally_0"]["flux"]["mean"][:]

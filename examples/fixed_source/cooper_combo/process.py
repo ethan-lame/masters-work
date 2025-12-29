@@ -3,7 +3,7 @@ import h5py
 import numpy as np
 
 # Load result
-with h5py.File("output.h5", "r") as f:
+with h5py.File("cs_processing/output_1E5.h5", "r") as f:
     tally = f["tallies/mesh_tally_0"]
     x = tally["grid/x"][:]
     dx = [x[1:] - x[:-1]][-1]
@@ -12,6 +12,12 @@ with h5py.File("output.h5", "r") as f:
     phi = tally["flux/mean"][:]
     phi_sd = tally["flux/sdev"][:]
 
+
+plt.imshow(phi)
+plt.show()
+
+print(phi.shape)
+quit()
 
 # Plot result
 X, Y = np.meshgrid(x_mid, x_mid)

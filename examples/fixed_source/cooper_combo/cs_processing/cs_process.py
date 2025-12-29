@@ -18,8 +18,8 @@ def rel_l2_error(recon, real):
     return np.linalg.norm(real - recon, ord=2) / np.linalg.norm(real, ord=2)
 
 
-Nx = 40
-Ny = 40
+Nx = 1000
+Ny = 1000
 with h5py.File("output.h5", "r") as f:
     S, N_dims, bin_size_pixels = construct_cs_sampling_matrix_S(f, Nx, Ny)
     N_cs_bins = f["tallies"]["cs_tally_0"]["N_cs_bins"][()]
